@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pixelated-retro</title>
+  <meta name="description" content="Personal notes and builds by Adii (pixelated-retro).">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="page-stage">
+    <div class="margin-stickers" aria-hidden="true">
+      <div class="sticker margin-sticker ms-left-top">
+        <img src="assets/stickers/sticker-bust.jpg" alt="">
+      </div>
+      <div class="sticker margin-sticker ms-right-mid">
+        <img src="assets/stickers/sticker-cassette.jpg" alt="">
+      </div>
+      <div class="sticker margin-sticker ms-left-bottom">
+        <img src="assets/stickers/collage-david-blue.jpg" alt="">
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="profile-link" href="https://github.com/pixelated-retro" target="_blank" rel="noopener noreferrer" title="GitHub profile">
+          <img class="profile-avatar" src="assets/avatar.jpg" alt="pixelated-retro avatar" width="38" height="38">
+          <span class="profile-text">
+            <span class="site-brand">pixelated-retro</span>
+            <span class="profile-handle">github.com/pixelated-retro</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html" aria-current="page">Posts</a>
+          <a href="about.html">About</a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme"></button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-collage">
+        <p class="personal-note">
+          Hey, I'm Adii. I use this space to document things I build and the stuff I break along the way.
+        </p>
+        <div class="collage-cluster" aria-hidden="true">
+          <div class="sticker cluster-secondary">
+            <img src="assets/stickers/collage-space.jpg" alt="">
+          </div>
+          <div class="sticker cluster-main">
+            <img src="assets/stickers/collage-vogue.jpg" alt="">
+          </div>
+          <div class="sticker cluster-mini">
+            <img src="assets/stickers/sticker-saturn.jpg" alt="">
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="posts-heading">
+        <h1 id="posts-heading">Posts</h1>
+        <ul class="post-list">
+          <li class="post-row">
+            <time class="post-date" datetime="2026-12-13">Dec 13, 2026</time>
+            <a class="post-title" href="posts/bare-video-player.html">Building an AVI Video Player Over an X11 Socket</a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading" class="section-heading">Projects</h2>
+        <ul class="post-list">
+          <li class="post-row">
+            <div>
+              <a class="post-title" href="https://github.com/pixelated-retro/bare-video-player" target="_blank" rel="noopener noreferrer">bare-video-player</a>
+              <p class="project-desc">An AVI video player in C that parses RIFF chunks and draws frames directly over an X11 Unix socket.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="scrapbook-heading">
+        <h2 id="scrapbook-heading" class="section-heading">Scrapbook</h2>
+        <div class="scrapbook-strip">
+          <div class="sticker scrapbook-item tilt-l">
+            <img src="assets/stickers/collage-david-blue.jpg" alt="Classical sculpture collage" loading="lazy" decoding="async">
+          </div>
+          <div class="sticker scrapbook-item tilt-r">
+            <img src="assets/stickers/sticker-saturn.jpg" alt="Retro Saturn collage sticker" loading="lazy" decoding="async">
+          </div>
+          <div class="sticker scrapbook-item tilt-l2">
+            <img src="assets/stickers/sticker-cassette.jpg" alt="Vintage cassette collage sticker" loading="lazy" decoding="async">
+          </div>
+          <div class="sticker scrapbook-item tilt-r2">
+            <img src="assets/stickers/sticker-bust.jpg" alt="Marble bust with sunglasses sticker" loading="lazy" decoding="async">
+          </div>
+          <div class="sticker scrapbook-item tilt-l">
+            <img src="assets/stickers/collage-space.jpg" alt="Surreal space collage" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>pixelated-retro</span>
+        <span>
+          <a href="mailto:adarshchahal5998@gmail.com">adarshchahal5998@gmail.com</a>
+          &middot;
+          <a href="https://github.com/pixelated-retro" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

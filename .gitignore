@@ -1,0 +1,8 @@
+# Old scratch folders
+prototype/
+test-prototype/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
