@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/style.css?v=15">
+  <script src="../js/theme.js?v=8"></script>
 </head>
 <body>
   <div class="page-stage">
@@ -36,8 +36,9 @@
           </span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="../index.html">Posts</a>
-          <a href="../about.html">About</a>
+          <a class="nav-sticker-link" href="../index.html" title="Posts" aria-label="Posts"><img src="../assets/elements/nav-posts.png" alt="Posts"></a>
+          <a class="nav-sticker-link" href="../about.html" title="About" aria-label="About"><img src="../assets/elements/nav-about.png" alt="About"></a>
+          <button id="font-toggle" class="font-toggle" type="button" data-font-toggle aria-pressed="false" aria-label="Change font"><img src="../assets/elements/nav-font.png" alt="Change font"></button>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme"></button>
         </nav>
       </div>
@@ -54,9 +55,10 @@
             <p class="article-subtitle">
               Bare as it barely plays. Definitely better than VLC (Debate me if you want to see an unregistered firearm)
             </p>
-            <p>
+            <div class="article-actions">
               <a href="https://github.com/pixelated-retro/bare-video-player" target="_blank" rel="noopener noreferrer">View the code on GitHub &rarr;</a>
-            </p>
+              <button class="font-toggle-link" type="button" data-font-toggle aria-pressed="false">Change font</button>
+            </div>
           </div>
           <div class="sticker article-header-sticker" aria-hidden="true">
             <img src="../assets/stickers/collage-david-blue.jpg" alt="">
@@ -107,27 +109,122 @@
           </p>
 
           <p>
-            And so I thought, hey, why not build this from scratch? Like, scratch scratch. First-principles type shit. After a failed attempt at trying to be Gen Z (I can change I swear), I closed the tutorial tab and began to do some research.
+            And so I thought, hey, why not build this from scratch? Like, scratch scratch. First-principles type shit. After a failed attempt at trying to be Gen Z (I can change, I swear), I closed the tutorial tab and began to do some research.
           </p>
 
           <div class="callout">
+            <div class="sticker side-sticker side-sticker-left side-sticker-wide" aria-hidden="true">
+              <img src="../assets/stickers/sticker-disclaimer.jpg" alt="" loading="lazy" decoding="async">
+            </div>
             <p>
-              <strong>Disclaimer:</strong> The next section is extremely low on whimsy and extremely high on <em>binary formats, raw sockets, and C structs</em>. Reader discretion is advised.
+              <strong>Disclaimer:</strong> The next section is extremely low on whimsy and extremely high on <em>binary formats, sockets, and C structs</em>. Reader discretion is advised.
             </p>
+            <div class="sticker side-sticker side-sticker-right" aria-hidden="true">
+              <img src="../assets/stickers/sticker-cortisol.jpg" alt="" loading="lazy" decoding="async">
+            </div>
           </div>
 
-          <div class="disclaimer-stickers">
-            <div class="sticker disclaimer-banner-sticker">
-              <img src="../assets/stickers/sticker-disclaimer.jpg" alt="Disclaimer: Low on whimsy, high on C. Reader discretion advised." loading="lazy" decoding="async">
+          <h2 id="what-is-a-video-player">What even is a video player?<a class="footnote-ref" href="#ref-1" aria-label="Reference 1">1</a></h2>
+          <p>
+            "Why, that's an easy question," you'd say. "A video player is software that plays video." And to that I'd say, well, you are not wrong, but it doesn't hurt to learn a little more about stuff. And you might now say that you do not want to, and to that I'd say: this is my blog, and you will be forced to learn the actual definition.
+          </p>
+
+          <p>
+            According to Wikipedia, a media player is <a href="https://en.wikipedia.org/wiki/Media_player" target="_blank" rel="noopener noreferrer">a type of application software for playing multimedia computer files like audio and video files</a>. Well, that definition covers media players in general, though it can be generalized to video players as well. If you are into more concrete theory, here is another definition from PCMag: <a href="https://www.pcmag.com/encyclopedia/term/media-player" target="_blank" rel="noopener noreferrer">a software application or hardware device used to play audio, video, or animation files</a>.
+          </p>
+
+          <p>
+            Simply put, a video player is any software (or hardware) that allows for the playback of video (ignoring the reader's screams of "that's what I said"). And therein lies the next question you should have seen coming from a mile away: what is a video?
+          </p>
+
+          <p>
+            A video file is a member of the multimedia file family (a family healthier than many). When talking about video, the files generally being discussed are the famous <code>.mp4</code>, <code>.mkv</code>, <code>.mov</code>, <code>.webm</code>, and <code>.avi</code> files. AVI is the format we will be working with and the main topic of our discussion in later sections.
+          </p>
+
+          <p>
+            While many people think a video file is like a storybook or a collection of comic-book panels (the people in question being definitely not me), it is actually a container holding separate compressed streams (not only video, but audio and sometimes subtitles too) packed together.
+          </p>
+
+          <p>
+            The video player is given one single task (well, four if you are being thorough): open the container that is a video file, extract and decompress the chunks inside into pixel arrays and PCM audio sample arrays, push the pixels to a window on your screen and the audio to your speakers, and keep the audio and video synced to a shared clock so speech lines up with lip movement.
+          </p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker post-sticker">
+              <img src="../assets/stickers/diagram-pipeline.jpg" alt="Video player pipeline: Video File to Demuxer to Decoder to Renderer with A/V Sync" loading="lazy" decoding="async">
             </div>
-            <div class="sticker disclaimer-cortisol-sticker">
-              <img src="../assets/stickers/sticker-cortisol.jpg" alt="Low cortisol pointing up, high cortisol pointing down" loading="lazy" decoding="async">
-            </div>
+            <p class="sticker-caption">Components of a video player.</p>
           </div>
+
+          <p><strong>Video File:</strong> The container holding the compressed video, audio, and metadata streams together.</p>
+          <p><strong>Demuxer:</strong> Cracks open the container and separates the interleaved video and audio chunks.</p>
+          <p><strong>Decoder:</strong> Does the heavy math to decompress those chunks into pixel arrays and PCM audio samples.</p>
+          <p><strong>Renderer (Screen):</strong> Shoves those pixels onto a window and sends the audio to your speakers.</p>
+          <p><strong>A/V Sync:</strong> Keeps audio and video locked to a shared clock so the sound matches the mouth moving on screen.</p>
+
+          <p>
+            Now that we know what a video player is, the next step is simple, right?
+          </p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker post-sticker">
+              <img src="../assets/stickers/claude-prompt.png" alt="Claude prompt: Create a video player having a demuxer, decoder, renderer and A/V sync system. Make no mistake." loading="lazy" decoding="async">
+            </div>
+            <p class="sticker-caption">I am not poor just because I don't have Claude Pro. Well, I don't have Claude Pro because I am poor (or whatever that saying is).</p>
+          </div>
+
+          <p>
+            We hit enter, wait for the magic and start earning big bucks
+          </p>
+
+          <p>.</p>
+
+          <p>.</p>
+
+          <p>.</p>
+
+          <p>
+            What's that now? Creating a video decoder requires math? And time? Like lots of time? Like years?...
+          </p>
+
+          <p>I See.</p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker side-sticker side-sticker-left" aria-hidden="true">
+              <img src="../assets/stickers/sticker-codec-collage.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="sticker post-sticker tilt-right">
+              <img src="../assets/stickers/codec-wikipedia.png" alt="H.264 block diagram from Wikipedia Advanced Video Coding" loading="lazy" decoding="async">
+            </div>
+            <div class="sticker side-sticker side-sticker-right" aria-hidden="true">
+              <img src="../assets/stickers/sticker-iceberg.jpg" alt="" loading="lazy" decoding="async">
+            </div>
+            <p class="sticker-caption">This is when I realized building a codec from scratch is not as easy as I was thinking (from <a href="https://en.wikipedia.org/wiki/Advanced_Video_Coding" target="_blank" rel="noopener noreferrer">Wikipedia</a>).</p>
+          </div>
+
+          <p>
+            Well, two things are clear: 1) Claude is being controlled by big media and doesn't want me to be the next VLC competitor, and 2) building all the components from scratch is quite a monumental task.
+          </p>
+
+          <p>
+            Due to these constraints, rather than reinventing the wheel, I decided to build a smaller project: a bare-bones video player with limited functionality<a class="footnote-ref" href="#ref-2" aria-label="Reference 2">2</a>.
+          </p>
 
           <p><em>Next part coming soon...</em></p>
 
-          <a class="back-link" href="../index.html">&larr; Back to all posts</a>
+          <section id="references" class="references" aria-labelledby="references-heading">
+            <h2 id="references-heading">References</h2>
+            <ol>
+              <li id="ref-1">
+                The "What even is a video player?" section was inspired by Vimeo's <a href="https://vimeo.com/blog/post/what-is-a-video-player#:~:text=What%20is%20a%20video%20player%2C%20anyway%3F" target="_blank" rel="noopener noreferrer">What is a video player, anyway?</a> <a class="ref-back-link" href="#what-is-a-video-player" aria-label="Back to section"><img src="../assets/elements/back-arrow.png" alt="Back"></a>
+              </li>
+              <li id="ref-2">
+                Read the <a href="https://github.com/pixelated-retro/bare-video-player#notes--limitations" target="_blank" rel="noopener noreferrer">limitations section in the README</a>.
+              </li>
+            </ol>
+          </section>
+
+          <a class="back-link" href="../index.html"><img class="back-arrow-icon" src="../assets/elements/back-arrow.png" alt=""><span>Back to all posts</span></a>
         </div>
       </article>
 
