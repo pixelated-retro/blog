@@ -493,6 +493,56 @@ a:hover {
   margin-bottom: 0.45rem;
 }
 
+.post-sticker-wrap {
+  margin: 1.75rem 0;
+  text-align: center;
+}
+
+.post-sticker {
+  max-width: 520px;
+  width: 100%;
+  transform: rotate(-1.2deg);
+}
+
+.post-sticker.tilt-right {
+  transform: rotate(1.2deg);
+}
+
+.post-sticker:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.sticker-caption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.disclaimer-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.disclaimer-sticker {
+  width: 220px;
+}
+
+.disclaimer-sticker.tilt-left {
+  transform: rotate(-3deg);
+}
+
+.disclaimer-sticker.tilt-right {
+  transform: rotate(3deg);
+}
+
+.disclaimer-sticker:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.03);
+}
+
 /* Code & Pre (kept monospace for actual code only) */
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -539,13 +589,42 @@ pre code {
 .callout {
   background: var(--callout-bg);
   border-left: 3px solid var(--callout-border);
-  padding: 0.9rem 1.1rem;
-  margin: 1.5rem 0;
+  padding: 0.95rem 1.15rem;
+  margin: 1.5rem 0 1.25rem;
   font-size: 0.95rem;
 }
 
 .callout p:last-child {
   margin-bottom: 0;
+}
+
+.disclaimer-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1.25rem 0 2.25rem;
+}
+
+.disclaimer-banner-sticker {
+  width: 390px;
+  max-width: 100%;
+  transform: rotate(-1.5deg);
+}
+
+.disclaimer-banner-sticker img {
+  aspect-ratio: 16 / 8.5;
+  object-fit: cover;
+}
+
+.disclaimer-cortisol-sticker {
+  width: 175px;
+  transform: rotate(3deg);
+}
+
+.disclaimer-banner-sticker:hover,
+.disclaimer-cortisol-sticker:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.03);
 }
 
 /* Back Link */
