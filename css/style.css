@@ -133,6 +133,26 @@ body {
   color: var(--accent);
 }
 
+.brand-sticker {
+  display: block;
+  height: 26px;
+  width: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
+  transition: transform 0.16s ease;
+}
+
+.profile-link:hover .brand-sticker {
+  transform: translateY(-1px) rotate(-0.8deg);
+}
+
+.brand-handle-sticker {
+  display: block;
+  height: 18px;
+  width: auto;
+  margin-top: 3px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.14));
+}
+
 .profile-handle {
   font-size: 0.78rem;
   color: var(--text-muted);
@@ -351,82 +371,28 @@ a:hover {
 .sticker {
   position: relative;
   display: inline-block;
-  padding: 6px;
-  background: var(--sticker-frame);
-  border: 1px solid var(--border);
+  padding: 0;
+  background: transparent;
+  border: none;
   border-radius: 0;
-  box-shadow: var(--sticker-shadow);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.18));
+  transition: transform 0.18s ease, filter 0.18s ease;
 }
 
-.sticker::before {
-  content: "";
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 120px;
-  height: 44px;
-  background-image: url("../assets/elements/tape-cream-1.png");
-  background-size: 125px auto;
-  background-repeat: no-repeat;
-  background-position: center;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-  z-index: 5;
-}
-
-[data-theme="dark"] .sticker::before {
-  mix-blend-mode: normal;
-}
-
-.cluster-main::before,
-.ms-left-top::before,
-.scrapbook-item:nth-child(2)::before {
-  background-image: url("../assets/elements/tape-blue-gingham.png");
-  transform: translateX(-50%) rotate(3deg);
-}
-
-.cluster-secondary::before,
-.ms-right-mid::before,
-.scrapbook-item:nth-child(3)::before {
-  background-image: url("../assets/elements/tape-mint-dots.png");
-  transform: translateX(-50%) rotate(-4deg);
-}
-
-.cluster-mini::before,
-.ms-left-bottom::before,
-.scrapbook-item:nth-child(4)::before {
-  background-image: url("../assets/elements/tape-lavender-dots.png");
-  transform: translateX(-50%) rotate(2deg);
-}
-
-.scrapbook-item:nth-child(5)::before,
-.side-sticker-right::before {
-  background-image: url("../assets/elements/tape-pink-dots.png");
-  transform: translateX(-50%) rotate(-3deg);
-}
-
-.post-sticker::before {
-  background-image: url("../assets/elements/tape-cream-2.png");
-  width: 145px;
-  height: 52px;
-  background-size: 150px auto;
-  top: -26px;
-}
-
-.side-sticker-wide::before {
-  background-image: url("../assets/elements/tape-hazard.png");
-  transform: translateX(-50%) rotate(2deg);
-}
-
-.side-sticker-left::before {
-  background-image: url("../assets/elements/tape-cream-2.png");
+[data-theme="dark"] .sticker {
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
 
 .sticker img {
   display: block;
   width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.cluster-main img,
+.cluster-secondary img {
   height: 100%;
   object-fit: cover;
 }
@@ -467,10 +433,10 @@ a:hover {
 
 .cluster-mini {
   position: absolute;
-  bottom: 2px;
-  left: 92px;
-  width: 82px;
-  height: 82px;
+  bottom: 4px;
+  left: 78px;
+  width: 112px;
+  height: auto;
   transform: rotate(-10deg);
   z-index: 3;
 }
@@ -531,7 +497,7 @@ a:hover {
 
 .sticker-heading img {
   display: block;
-  height: 54px;
+  height: 44px;
   width: auto;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
 }
@@ -541,7 +507,25 @@ a:hover {
 }
 
 .sticker-subheading img {
-  height: 50px;
+  height: 40px;
+}
+
+.links-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.links-heading img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+}
+
+.links-heading img.links-text-sticker {
+  width: auto;
+  height: 36px;
 }
 
 .post-list {
@@ -609,8 +593,15 @@ a:hover {
 }
 
 .scrapbook-item {
-  width: 112px;
-  height: 112px;
+  width: auto;
+  height: auto;
+  max-width: 145px;
+}
+
+.scrapbook-item img {
+  width: auto;
+  max-width: 145px;
+  max-height: 115px;
 }
 
 .scrapbook-item.tilt-l {
@@ -683,18 +674,13 @@ a:hover {
 .side-sticker {
   position: absolute;
   top: 50%;
-  width: 220px;
+  width: 195px;
   z-index: 3;
   cursor: zoom-in;
 }
 
-.side-sticker img {
-  transform: scale(1.28);
-  clip-path: inset(10.9%);
-}
-
 .side-sticker-left {
-  left: -245px;
+  left: -215px;
   transform: translateY(-50%) rotate(-3deg);
 }
 
@@ -703,8 +689,8 @@ a:hover {
 }
 
 .side-sticker-right {
-  right: -240px;
-  width: 205px;
+  right: -190px;
+  width: 170px;
   transform: translateY(-50%) rotate(3deg);
 }
 
@@ -713,21 +699,32 @@ a:hover {
 }
 
 .side-sticker-wide {
-  left: -265px;
-  width: 245px;
+  left: -235px;
+  width: 215px;
 }
 
 .side-sticker-wide img {
-  aspect-ratio: 16 / 8.5;
-  object-fit: cover;
-  transform: scale(1.22);
+  width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .post-sticker {
   max-width: 520px;
   width: 100%;
+  padding: 4px;
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
+  filter: none;
   transform: rotate(-1.2deg);
   cursor: zoom-in;
+}
+
+[data-theme="dark"] .post-sticker {
+  background: #f2efe9;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  filter: none;
 }
 
 .post-sticker.tilt-right {
@@ -984,6 +981,25 @@ pre code {
 }
 
 /* Footer */
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.link-icon {
+  width: 22px;
+  height: 18px;
+  object-fit: contain;
+  vertical-align: middle;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+}
+
+.link-icon-square {
+  width: 20px;
+  height: 20px;
+}
+
 .site-footer {
   margin-top: 4rem;
   padding: 1.75rem 0;

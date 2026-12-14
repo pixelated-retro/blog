@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=32">
   <script src="js/theme.js?v=8"></script>
 </head>
 <body>
   <div class="page-stage">
     <div class="margin-stickers" aria-hidden="true">
       <div class="sticker margin-sticker ms-left-top">
-        <img src="assets/stickers/sticker-saturn.jpg" alt="">
+        <img src="assets/stickers/sticker-saturn.png" alt="">
       </div>
       <div class="sticker margin-sticker ms-right-mid">
         <img src="assets/stickers/collage-vogue.jpg" alt="">
@@ -28,12 +28,13 @@
         <a class="profile-link" href="https://github.com/pixelated-retro" target="_blank" rel="noopener noreferrer" title="GitHub profile">
           <img class="profile-avatar" src="assets/avatar.jpg" alt="pixelated-retro avatar" width="38" height="38">
           <span class="profile-text">
-            <span class="site-brand">pixelated-retro</span>
-            <span class="profile-handle">github.com/pixelated-retro</span>
+            <img class="brand-sticker" src="assets/elements/brand-name.png" alt="pixelated-retro">
+            <img class="brand-handle-sticker" src="assets/elements/brand-handle.png" alt="github.com/pixelated-retro">
           </span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a class="nav-sticker-link" href="index.html" title="Posts" aria-label="Posts"><img src="assets/elements/nav-posts.png" alt="Posts"></a>
+          <a class="nav-sticker-link" href="index.html" title="Home" aria-label="Home"><img src="assets/elements/nav-home.png" alt="Home"></a>
+          <a class="nav-sticker-link" href="posts.html" title="Posts" aria-label="Posts"><img src="assets/elements/nav-posts.png" alt="Posts"></a>
           <a class="nav-sticker-link" href="about.html" aria-current="page" title="About" aria-label="About"><img src="assets/elements/nav-about.png" alt="About"></a>
           <button id="font-toggle" class="font-toggle" type="button" data-font-toggle aria-pressed="false" aria-label="Change font"><img src="assets/elements/nav-font.png" alt="Change font"></button>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme"></button>
@@ -43,7 +44,7 @@
 
     <main class="container">
       <article class="article-body">
-        <h1>About</h1>
+        <h1 class="sticker-heading"><img src="assets/elements/heading-about.png?v=2" alt="About"></h1>
         <p>
           Hey, I'm Adii. This is a small blog where I document what I build and break. Mostly low-level C, binary formats and systems programming from scratch.
         </p>
@@ -51,19 +52,19 @@
           The goal is to learn by stripping away abstractions and to keep notes readable enough that future-me (or anyone else curious) can follow along.
         </p>
 
-        <h2>Links</h2>
+        <h2 class="links-heading"><img src="assets/elements/icon-links.png" alt=""><img class="links-text-sticker" src="assets/elements/heading-links.png?v=2" alt="Links"></h2>
         <ul>
-          <li><a href="mailto:adarshchahal5998@gmail.com">adarshchahal5998@gmail.com</a></li>
-          <li><a href="https://github.com/pixelated-retro" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="icon-link" href="mailto:adarshchahal5998@gmail.com"><img class="link-icon" src="assets/elements/icon-email.png" alt=""><span>adarshchahal5998@gmail.com</span></a></li>
+          <li><a class="icon-link" href="https://github.com/pixelated-retro" target="_blank" rel="noopener noreferrer"><img class="link-icon link-icon-square" src="assets/elements/icon-github.png" alt=""><span>GitHub</span></a></li>
         </ul>
       </article>
 
       <footer class="site-footer">
         <span>pixelated-retro</span>
         <span>
-          <a href="mailto:adarshchahal5998@gmail.com">adarshchahal5998@gmail.com</a>
+          <a class="icon-link" href="mailto:adarshchahal5998@gmail.com"><img class="link-icon" src="assets/elements/icon-email.png" alt=""><span>adarshchahal5998@gmail.com</span></a>
           &middot;
-          <a href="https://github.com/pixelated-retro" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="icon-link" href="https://github.com/pixelated-retro" target="_blank" rel="noopener noreferrer"><img class="link-icon link-icon-square" src="assets/elements/icon-github.png" alt=""><span>GitHub</span></a>
         </span>
       </footer>
     </main>
