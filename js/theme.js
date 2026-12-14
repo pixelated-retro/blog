@@ -171,8 +171,18 @@
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeLightbox();
+    if (e.key === "Escape") {
+      closeLightbox();
+      return;
+    }
+    if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-audio-src]")) {
+      e.preventDefault();
+      e.target.closest("[data-audio-src]").click();
+    }
   });
+
+  let activeAudio = null;
+  let activeAudioSrc = null;
 
   document.addEventListener("click", function (e) {
     if (e.target.closest("#theme-toggle")) {
@@ -188,6 +198,30 @@
       const next = current === "readable" ? "pixel" : "readable";
       localStorage.setItem(fontKey, next);
       applyFont(next);
+      return;
+    }
+
+    const audioTarget = e.target.closest("[data-audio-src]");
+    if (audioTarget) {
+      const src = audioTarget.getAttribute("data-audio-src");
+      if (src) {
+        if (!activeAudio || activeAudioSrc !== src) {
+          if (activeAudio) activeAudio.pause();
+          activeAudio = new Audio(src);
+          activeAudioSrc = src;
+          activeAudio.addEventListener("ended", function () {
+            audioTarget.classList.remove("is-playing");
+          });
+        }
+        if (activeAudio.paused) {
+          activeAudio.currentTime = 0;
+          activeAudio.play();
+          audioTarget.classList.add("is-playing");
+        } else {
+          activeAudio.pause();
+          audioTarget.classList.remove("is-playing");
+        }
+      }
       return;
     }
 

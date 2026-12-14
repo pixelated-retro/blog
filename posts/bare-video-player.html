@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=32">
-  <script src="../js/theme.js?v=8"></script>
+  <link rel="stylesheet" href="../css/style.css?v=45">
+  <script src="../js/theme.js?v=9"></script>
 </head>
 <body>
   <div class="page-stage">
@@ -33,11 +33,12 @@
           </span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a class="nav-sticker-link" href="../index.html" title="Home" aria-label="Home"><img src="../assets/elements/nav-home.png" alt="Home"></a>
-          <a class="nav-sticker-link" href="../posts.html" title="Posts" aria-label="Posts"><img src="../assets/elements/nav-posts.png" alt="Posts"></a>
-          <a class="nav-sticker-link" href="../about.html" title="About" aria-label="About"><img src="../assets/elements/nav-about.png" alt="About"></a>
-          <button id="font-toggle" class="font-toggle" type="button" data-font-toggle aria-pressed="false" aria-label="Change font"><img src="../assets/elements/nav-font.png" alt="Change font"></button>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle color theme"></button>
+          <a class="nav-sticker-link" href="../index.html" title="Home" aria-label="Home"><img src="../assets/elements/nav-home.png" alt=""><span class="nav-label">Home</span></a>
+          <a class="nav-sticker-link" href="../posts.html" title="Posts" aria-label="Posts"><img src="../assets/elements/nav-posts.png" alt=""><span class="nav-label">Posts</span></a>
+          <a class="nav-sticker-link" href="../about.html" title="About" aria-label="About"><img src="../assets/elements/nav-about.png" alt=""><span class="nav-label">About</span></a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <button id="font-toggle" class="font-toggle" type="button" data-font-toggle aria-pressed="false" title="Change font" aria-label="Change font"><img src="../assets/elements/nav-font.png" alt="Change font"></button>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Toggle color theme" aria-label="Toggle color theme"></button>
         </nav>
       </div>
     </header>
@@ -64,6 +65,7 @@
         </header>
 
         <div class="article-body">
+
           <p>
             Perhaps the most definitive guide on the internet to building software from scratch is <a href="https://github.com/codecrafters-io/build-your-own-x" target="_blank" rel="noopener noreferrer">build-your-own-x</a>. Honorable mentions go to <a href="https://github.com/practical-tutorials/project-based-learning" target="_blank" rel="noopener noreferrer">project-based-learning</a> and <a href="https://github.com/colxi/awesome-diy-software" target="_blank" rel="noopener noreferrer">awesome-diy-software</a>. There is virtually nothing you cannot build from this repo (except maybe a boyfriend). The instructions in most of them are pretty approachable too. Take, for example, <a href="https://github.com/codecrafters-io/build-your-own-x#build-your-own-bot" target="_blank" rel="noopener noreferrer">building your own bot</a>, which walks you through wiring up a working chatbot in a weekend.
           </p>
@@ -115,7 +117,7 @@
               <img src="../assets/stickers/sticker-disclaimer.png" alt="" loading="lazy" decoding="async">
             </div>
             <p>
-              <strong>Disclaimer:</strong> The next section is extremely low on whimsy and extremely high on <em>binary formats, sockets, and C structs</em>. Reader discretion is advised.
+              <strong>Disclaimer:</strong> The next sections are extremely low on whimsy and extremely high on <em>binary formats, sockets, and C structs</em>. Reader discretion is advised.
             </p>
             <div class="sticker side-sticker side-sticker-right" aria-hidden="true">
               <img src="../assets/stickers/sticker-cortisol.png" alt="" loading="lazy" decoding="async">
@@ -123,6 +125,7 @@
           </div>
 
           <h2 id="what-is-a-video-player">What even is a video player?<a class="footnote-ref" href="#ref-1" aria-label="Reference 1">1</a></h2>
+
           <p>
             "Why, that's an easy question," you'd say. "A video player is software that plays video." And to that I'd say, well, you are not wrong, but it doesn't hurt to learn a little more about stuff. And you might now say that you do not want to, and to that I'd say: this is my blog, and you will be forced to learn the actual definition.
           </p>
@@ -149,15 +152,19 @@
 
           <div class="post-sticker-wrap">
             <div class="sticker post-sticker">
-              <img src="../assets/stickers/diagram-pipeline.jpg" alt="Video player pipeline: Video File to Demuxer to Decoder to Renderer with A/V Sync" loading="lazy" decoding="async">
+              <img src="../assets/stickers/diagram-pipeline.png" alt="Components of a video player" loading="lazy" decoding="async">
             </div>
             <p class="sticker-caption">Components of a video player.</p>
           </div>
 
           <p><strong>Video File:</strong> The container holding the compressed video, audio, and metadata streams together.</p>
-          <p><strong>Demuxer:</strong> Cracks open the container and separates the interleaved video and audio chunks.</p>
-          <p><strong>Decoder:</strong> Does the heavy math to decompress those chunks into pixel arrays and PCM audio samples.</p>
+
+          <p><strong>Demuxer:</strong> Opens the container and separates the interleaved video and audio chunks.</p>
+
+          <p><strong>Decoder:</strong> Does the math to decompress those chunks into pixel arrays and PCM audio samples.</p>
+
           <p><strong>Renderer (Screen):</strong> Shoves those pixels onto a window and sends the audio to your speakers.</p>
+
           <p><strong>A/V Sync:</strong> Keeps audio and video locked to a shared clock so the sound matches the mouth moving on screen.</p>
 
           <p>
@@ -172,7 +179,7 @@
           </div>
 
           <p>
-            We hit enter, wait for the magic and start earning big bucks
+            We hit enter, wait for the magic, and start earning big bucks.
           </p>
 
           <p>.</p>
@@ -182,10 +189,10 @@
           <p>.</p>
 
           <p>
-            What's that now? Creating a video decoder requires math? And time? Like lots of time? Like years?...
+            What's that now? Creating a video decoder requires math? And time? Like lots of time? Like years? ...
           </p>
 
-          <p>I See.</p>
+          <p>I see.</p>
 
           <div class="post-sticker-wrap">
             <div class="sticker side-sticker side-sticker-left" aria-hidden="true">
@@ -205,8 +212,155 @@
           </p>
 
           <p>
-            Due to these constraints, rather than reinventing the wheel, I decided to build a smaller project: a bare-bones video player with limited functionality<a class="footnote-ref" href="#ref-2" aria-label="Reference 2">2</a>.
+            If you are anything like me, you may not have any idea of what a codec is. "Codec" is short for coder-decoder. Uncompressed video is huge, so a codec shrinks each frame down using math (ugh) like discrete cosine transforms, motion prediction, and entropy coding, and then reverses all that math on playback to hand the pixels back to you.
           </p>
+
+          <p>
+            A more formal definition is: <a href="https://en.wikipedia.org/wiki/Video_codec" target="_blank" rel="noopener noreferrer">"a video codec is software or hardware that compresses and decompresses digital video. In the context of video compression, codec is a portmanteau of encoder and decoder, while a device that only compresses is typically called an encoder, and one that only decompresses is a decoder."</a>
+          </p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker post-sticker">
+              <img src="../assets/stickers/codec-definition.png" alt="Wikipedia Video codec definition" loading="lazy" decoding="async">
+            </div>
+            <p class="sticker-caption">Official definition from <a href="https://en.wikipedia.org/wiki/Video_codec" target="_blank" rel="noopener noreferrer">Wikipedia</a>.</p>
+          </div>
+
+          <div class="margin-anchor">
+            <div class="sticker side-sticker side-sticker-left side-sticker-audio" data-audio-src="../assets/audio/farewell.mp3" role="button" tabindex="0" aria-label="Play Focalors farewell voice line">
+              <img src="../assets/stickers/sticker-focalors.png" alt="Focalors in Fontaine Opera Epiclese" loading="lazy" decoding="async">
+              <img class="click-me-badge" src="../assets/elements/click-me.png" alt="Click me">
+            </div>
+            <p>
+              I'd have loved to try building a codec from scratch and fail at it miserably, were it not for, how do I say it without disgust, the math. And as Focalors did at the end of the Fontaine AQ, I dropped it.
+            </p>
+          </div>
+
+          <p>
+            How are we to create a video player without a codec now, you ask? Well, it's simple: we just feed the player uncompressed frames instead.
+          </p>
+
+          <p>
+            A codec is an integral part of any video player, mind you, and while skipping it makes our project easier, it leads to several other (manageable) issues.
+          </p>
+
+          <h2>To codec or not to codec, that is the question</h2>
+
+          <p>
+            As you may recall from earlier, uncompressed video is huge. Without compression, every single frame has to sit on disk as a full grid of pixels. At <code>800x600</code> and 4 bytes per pixel, one frame is already ~1.92 MB, which works out to around 46 MB every second at 24 FPS (and 1080p at 30 FPS is roughly 249 MB/s). Thanks to having no codec, instead of our CPU sweating over decode math, our disk and display bus end up hauling huge piles of bytes around.
+          </p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker post-sticker tilt-right">
+              <img src="../assets/stickers/uncompressed-video-math.png?v=2" alt="Omni Calculator Video Frame Size Calculator showing 800x600 at 32-bit and 24 fps equals 1.92 MB per frame and 46.08 MB per second" loading="lazy" decoding="async">
+            </div>
+            <p class="sticker-caption"><a href="https://www.omnicalculator.com/other/video-frame-size" target="_blank" rel="noopener noreferrer">Refer here</a></p>
+          </div>
+
+          <p>
+            It also locks us out of almost every video file on the internet. MP4, MKV, WebM, and anything we download off YouTube are packed with compressed bitstreams like H.264, VP9, or AV1. And since (this might surprise you) there is no decoder to unpack frames or convert color spaces (like YUV to RGB), whatever bytes sit inside our file have to already match the exact pixel layout our screen expects.
+          </p>
+
+          <p>
+            Does this mean our player cannot play any video? Is it even a video player if it cannot play videos? Well, no and yes.
+          </p>
+
+          <p>
+            Have you been feeling down lately since your video player lacks a codec? Are you worried about the different video file formats and how you are ever going to play them? Have you been cussing me out over my extremely interruptive writing style? Well, worry no more. Introducing <strong>AVI</strong>, your one-stop solution to all codec-induced problems.
+          </p>
+
+          <p>
+            Officially, <a href="https://en.wikipedia.org/wiki/Audio_Video_Interleave" target="_blank" rel="noopener noreferrer">Audio Video Interleave (AVI) is a multimedia container format introduced by Microsoft in November 1992 as part of Video for Windows, designed to store audio and video data in a file container for synchronous playback</a>.
+          </p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker post-sticker">
+              <img src="../assets/stickers/avi-definition.png" alt="Wikipedia Audio Video Interleave definition" loading="lazy" decoding="async">
+            </div>
+            <p class="sticker-caption">AVI definition from <a href="https://en.wikipedia.org/wiki/Audio_Video_Interleave" target="_blank" rel="noopener noreferrer">Wikipedia</a>.</p>
+          </div>
+
+          <p>
+            An AVI file is built on top of <strong>RIFF</strong> (Resource Interchange File Format), which organizes everything into tagged blocks called <em>chunks</em>. Every chunk starts with a 4-character ID (<code>FourCC</code>) and a 4-byte little-endian size, followed by the payload. At the top sits <code>RIFF ('AVI ')</code>, containing a header list (<code>LIST ('hdrl')</code>) and the media stream list (<code>LIST ('movi')</code>), where each video frame lives in its own chunk (like <code>00db</code> for uncompressed frames).
+          </p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker post-sticker tilt-right">
+              <img src="../assets/stickers/diagram-avi.png" alt="RIFF AVI container structure: RIFF ('AVI '), LIST ('hdrl') with avih and strl, LIST ('movi') with 00dc video and 01wb audio, and idx1 index" loading="lazy" decoding="async">
+            </div>
+            <p class="sticker-caption">Inside a RIFF/AVI container: sequential <code>00db</code> chunks inside <code>LIST ('movi')</code>.</p>
+          </div>
+
+          <p>
+            Modern containers like MP4 or MKV are built around compressed bitstreams, nested atom trees, and sample tables that assume you have a real decoder on hand. AVI does not care. It happily lets you dump uncompressed <code>bgr0</code> pixel arrays straight into sequential <code>00db</code> chunks, solving container framing and giving us clean, predictable frame boundaries we can walk in under 100 lines of C.
+          </p>
+
+          <p>
+            Of course, RIFF/AVI only solves how those frames sit on disk. It does not solve how fast we play them (framerate), what pixel layout or resolution the window expects (<code>800x600</code>, <code>bgr0</code>), or how to shove a 1.92 MB frame onto the screen without a graphics library. For that, we still need a demuxer to extract those chunks and a renderer to put them on screen.
+          </p>
+
+          <h2>I just wanna see stuff move on screen</h2>
+
+          <p>
+            The other core components of a video player are the <strong>Demuxer</strong> and the <strong>Renderer (Screen)</strong>. Recall that a demuxer opens the container file and pulls out the individual stream chunks in order, and a renderer takes pixel buffers and draws them onto an actual window on your screen. Since we won't be dealing with a decoder at all, our player's job shrinks down to a simple two-step loop: read the next uncompressed frame chunk from the AVI container, then hand those bytes straight to the screen at a steady pace.
+          </p>
+
+          <p>
+            To pull off demuxing and rendering without writing everything by hand, we have two tried-and-tested C libraries:
+          </p>
+
+          <ul>
+            <li><strong>FFmpeg (<code>libavformat</code>, <code>libavcodec</code>):</strong> Handles demuxing containers and decoding modern compressed codecs.</li>
+            <li><strong>SDL2 (or GLFW / Raylib):</strong> Opens a cross-platform window, draws pixel buffers to the screen, plays audio, and reads keyboard events.</li>
+          </ul>
+
+          <p>
+            In fact, the <code>build-your-own-x</code> video player from the uncategorized list uses these exact libraries: Stephen Dranger's <a href="http://dranger.com/ffmpeg/ffmpeg.html" target="_blank" rel="noopener noreferrer">FFmpeg and SDL tutorial</a> walks through building a full player in under 1000 lines of C.
+          </p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker post-sticker tilt-right">
+              <img src="../assets/stickers/dranger-tutorial.png" alt="Stephen Dranger's An ffmpeg and SDL Tutorial webpage" loading="lazy" decoding="async">
+            </div>
+            <p class="sticker-caption">The FFmpeg + SDL reference guide from build-your-own-x.</p>
+          </div>
+
+          <p>
+            So all we gotta do now is use FFmpeg and SDL2, read Mr. Dranger's guide, and see stuff move on screen? Well, the simple answer is no, and the longer answer is... no.
+          </p>
+
+          <p>
+            When I started this project, I was just getting started with C. A common symptom of the infamous <em>scratchosmania</em> is that the patient often finds themselves drawn to misery in life. They make questionable decisions including, but not limited to, eating cheese at midnight, demolishing a large pizza alone, an ungodly amount of screen time, excessive use of the word "bro," and an aversion to using any libraries other than those shipped with the language of their choosing. Naturally, I thought: what better way to learn C hands-on than building a demuxer and renderer myself without depending on any external libraries! A wise choice indeed, if I do say so myself.
+          </p>
+
+          <p>
+            What does that mean for us, you ask? In an attempt to make any sane CS professor question their career choices, we will be staying as far away from FFmpeg and SDL2 as a pregnant woman from a gas station sushi tray, building the simplest demuxer ourselves, and finding a way to put pixels on the screen (I bet you didn't see that coming).
+          </p>
+
+          <p>
+            Of the two, the demuxer is the simpler component to implement. In multimedia systems, demultiplexing (demuxing) is the process of parsing a container file's structural metadata and separating its interleaved elementary streams into discrete frame payloads<a class="footnote-ref" href="#ref-2" aria-label="Reference 2">2</a>. Because a RIFF/AVI file consists of deterministic, length-prefixed chunks (each beginning with a 4-byte <code>FourCC</code> identifier and a 32-bit little-endian byte count, padded to even word boundaries), a demuxer reduces to sequential file traversal: read the <code>RIFF</code> header, parse the stream descriptors inside <code>LIST ('hdrl')</code> (such as frame dimensions and microseconds per frame in <code>avih</code>), and walk <code>LIST ('movi')</code> chunk by chunk to yield each video frame's byte offset and size.
+          </p>
+
+          <p>
+            As for the rendering process, once a frame is read into memory as a contiguous two-dimensional pixel buffer (in our case, <code>width * height</code> 32-bit <code>bgr0</code> pixels in row-major order), that buffer must be transferred to a display device. On a multi-process operating system, user-space applications cannot write directly to the graphics hardware or physical framebuffer; instead, display hardware is arbitrated by a display server or compositor that owns window geometry, clipping, and screen scanout. On Linux systems (including WSL2 via WSLg), that display server is <strong>X11</strong><a class="footnote-ref" href="#ref-3" aria-label="Reference 3">3</a>.
+          </p>
+
+          <h2>Wait, what is X11?</h2>
+
+          <p>
+            On Linux (and WSL2 via WSLg), graphical apps do not draw straight to your monitor. They talk to a display server called <strong>X11</strong>. Your program acts as a <em>client</em>, and X11 acts as the <em>server</em> that owns the screen, windows, and keyboard input.
+          </p>
+
+          <p>
+            Normally, C programs link against <code>libX11</code>, which hides all the networking behind neat functions like <code>XOpenDisplay()</code>. Under the hood, though, <code>libX11</code> is just opening a local Unix domain socket at <code>/tmp/.X11-unix/X0</code> and sending binary packets back and forth.
+          </p>
+
+          <div class="post-sticker-wrap">
+            <div class="sticker post-sticker">
+              <img src="../assets/stickers/diagram-x11.jpg" alt="X11 architecture: C Player client talking over /tmp/.X11-unix/X0 to X11 Server and Screen" loading="lazy" decoding="async">
+            </div>
+            <p class="sticker-caption">Skip libX11 and you are just packing structs into /tmp/.X11-unix/X0.</p>
+          </div>
 
           <p><em>Next part coming soon...</em></p>
 
@@ -217,7 +371,10 @@
                 The "What even is a video player?" section was inspired by Vimeo's <a href="https://vimeo.com/blog/post/what-is-a-video-player#:~:text=What%20is%20a%20video%20player%2C%20anyway%3F" target="_blank" rel="noopener noreferrer">What is a video player, anyway?</a> <a class="ref-back-link" href="#what-is-a-video-player" aria-label="Back to section"><img src="../assets/elements/back-arrow.png" alt="Back"></a>
               </li>
               <li id="ref-2">
-                Read the <a href="https://github.com/pixelated-retro/bare-video-player#notes--limitations" target="_blank" rel="noopener noreferrer">limitations section in the README</a>.
+                Microsoft, <a href="https://learn.microsoft.com/en-us/windows/win32/directshow/avi-riff-file-reference" target="_blank" rel="noopener noreferrer">AVI RIFF File Reference</a> (Windows Win32 DirectShow documentation).
+              </li>
+              <li id="ref-3">
+                X.Org Foundation, <a href="https://www.x.org/releases/X11R7.7/doc/xproto/x11protocol.html" target="_blank" rel="noopener noreferrer">X Window System Protocol (Version 11)</a>.
               </li>
             </ol>
           </section>

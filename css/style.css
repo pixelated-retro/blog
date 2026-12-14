@@ -73,44 +73,43 @@ body {
   padding: 0 1.5rem;
 }
 
-/* Header & Navigation */
+/* Header & Navigation (Style 1: Two-Tier Zine Masthead) */
 .site-header {
   position: relative;
   z-index: 3;
-  border-bottom: 1px solid var(--border);
-  padding: 1.2rem 0;
-  margin-bottom: 2.5rem;
+  border-bottom: none;
+  padding: 1.15rem 0 0;
+  margin-bottom: 2.25rem;
 }
 
 .header-inner {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
 }
 
 .profile-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 1.1rem;
   text-decoration: none;
   color: var(--text);
-  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
-  border: 1px solid transparent;
-  border-radius: 4px;
+  padding: 0 0 1rem;
+  border-bottom: 2px solid var(--text);
+  transition: transform 0.15s ease;
 }
 
 .profile-link:hover {
-  border-color: var(--border);
-  background: var(--surface);
   color: var(--text);
 }
 
 .profile-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
+  width: 72px;
+  height: 72px;
+  border-radius: 3px;
+  border: 2px solid var(--border);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
   object-fit: cover;
   display: block;
 }
@@ -118,7 +117,9 @@ body {
 .profile-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.2;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
 }
 
 .site-brand {
@@ -135,22 +136,22 @@ body {
 
 .brand-sticker {
   display: block;
-  height: 26px;
+  height: 38px;
   width: auto;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.16));
-  transition: transform 0.16s ease;
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.2)) contrast(1.05);
+  transition: transform 0.15s ease;
 }
 
 .profile-link:hover .brand-sticker {
-  transform: translateY(-1px) rotate(-0.8deg);
+  transform: rotate(-0.6deg);
 }
 
 .brand-handle-sticker {
   display: block;
-  height: 18px;
+  height: 20px;
   width: auto;
-  margin-top: 3px;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.14));
+  margin-top: 0;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.16)) contrast(1.05);
 }
 
 .profile-handle {
@@ -161,14 +162,18 @@ body {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  width: 100%;
+  padding: 0.65rem 0;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .site-nav a {
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .site-nav a:hover,
@@ -179,78 +184,67 @@ body {
 .nav-sticker-link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  padding: 2px;
+  gap: 0.45rem;
+  padding: 0.25rem 0.2rem;
   border-bottom: 2px solid transparent;
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .nav-sticker-link img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.22)) contrast(1.06);
+}
+
+.nav-label {
+  line-height: 1;
 }
 
 .nav-sticker-link:hover {
-  transform: translateY(-2px) scale(1.08);
+  transform: translateY(-2px);
 }
 
 .nav-sticker-link[aria-current="page"] {
   border-bottom-color: var(--accent);
 }
 
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.15s ease;
+.nav-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  margin-left: auto;
+  margin-right: 0.15rem;
 }
 
-.theme-toggle img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
-}
-
-.theme-toggle:hover {
-  transform: translateY(-2px) scale(1.08);
-}
-
+.theme-toggle,
 .font-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  padding: 0;
+  width: 42px;
+  height: 42px;
+  padding: 2px;
   background: transparent;
   border: none;
+  border-radius: 2px;
   cursor: pointer;
   transition: transform 0.15s ease;
 }
 
+.theme-toggle img,
 .font-toggle img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.22)) contrast(1.06);
 }
 
+.theme-toggle:hover,
 .font-toggle:hover {
-  transform: translateY(-2px) scale(1.08);
+  transform: translateY(-2px) scale(1.06);
 }
 
 .article-actions {
@@ -377,6 +371,8 @@ a:hover {
   border-radius: 0;
   box-shadow: none;
   filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.18));
+  backface-visibility: hidden;
+  will-change: transform;
   transition: transform 0.18s ease, filter 0.18s ease;
 }
 
@@ -389,6 +385,9 @@ a:hover {
   width: 100%;
   height: auto;
   object-fit: contain;
+  image-rendering: -webkit-optimize-contrast;
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .cluster-main img,
@@ -457,7 +456,7 @@ a:hover {
 }
 
 .ms-left-top {
-  top: 140px;
+  top: 205px;
   left: max(18px, calc(50% - 645px));
   width: 148px;
   transform: rotate(-5deg);
@@ -499,7 +498,7 @@ a:hover {
   display: block;
   height: 44px;
   width: auto;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.22)) contrast(1.05);
 }
 
 .sticker-subheading {
@@ -520,7 +519,7 @@ a:hover {
   width: 24px;
   height: 24px;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.2)) contrast(1.05);
 }
 
 .links-heading img.links-text-sticker {
@@ -707,6 +706,34 @@ a:hover {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+.margin-anchor {
+  position: relative;
+}
+
+.side-sticker-audio {
+  cursor: pointer;
+}
+
+.side-sticker-audio.is-playing {
+  filter: drop-shadow(0 0 10px var(--accent));
+}
+
+.sticker img.click-me-badge {
+  position: absolute;
+  bottom: -14px;
+  right: -12px;
+  width: 96px;
+  height: auto;
+  transform: rotate(-6deg);
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.22));
+  transition: transform 0.15s ease;
+}
+
+.side-sticker-audio:hover img.click-me-badge {
+  transform: rotate(0deg) scale(1.06);
 }
 
 .post-sticker {
@@ -955,7 +982,7 @@ pre code {
   padding: 0;
   border: none;
   background: transparent;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.25)) contrast(1.05);
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
@@ -992,7 +1019,7 @@ pre code {
   height: 18px;
   object-fit: contain;
   vertical-align: middle;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.18)) contrast(1.05);
 }
 
 .link-icon-square {
@@ -1020,11 +1047,27 @@ pre code {
 }
 
 @media (max-width: 720px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
   .hero-collage,
   .article-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-label {
+    display: none;
+  }
+
+  .nav-sticker-link {
+    padding: 0 0.3rem;
   }
 }
 

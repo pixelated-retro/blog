@@ -2,6 +2,7 @@
 prototype/
 test-prototype/
 assets/stickers/unused/
+_studio/
 
 # OS & editor files
 .DS_Store
